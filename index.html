@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Python Calculator</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
     <link rel="stylesheet" href="styling.css">
 </head>
 <body>
@@ -12,48 +13,22 @@
         <h1>Python Calculator</h1>
         <p>Simple calculator powered by Python</p>
 
-        <form method="POST">
+        <input type="number" id="num1" placeholder="First number">
 
-            <input
-                type="number"
-                step="any"
-                name="num1"
-                placeholder="First number"
-                required
-            >
+        <select id="operator">
+            <option value="+">Addition (+)</option>
+            <option value="-">Subtraction (-)</option>
+            <option value="*">Multiplication (*)</option>
+            <option value="/">Division (/)</option>
+        </select>
 
-            <select name="operator">
-                <option value="+">Addition (+)</option>
-                <option value="-">Subtraction (-)</option>
-                <option value="*">Multiplication (*)</option>
-                <option value="/">Division (/)</option>
-            </select>
+        <input type="number" id="num2" placeholder="Second number">
 
-            <input
-                type="number"
-                step="any"
-                name="num2"
-                placeholder="Second number"
-                required
-            >
+        <button onclick="calculate()">Calculate</button>
 
-            <button type="submit">Calculate</button>
-
-        </form>
-
-        {% if result is not none %}
-            <div class="result">
-                Result: {{ result }}
-            </div>
-        {% endif %}
-
-        {% if error %}
-            <div class="error">
-                {{ error }}
-            </div>
-        {% endif %}
-
+        <div id="result"></div>
     </div>
 
+    <script src="script.js"></script>
 </body>
 </html>
